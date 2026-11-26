@@ -1,0 +1,36 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (tooling, if added later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output / packaged extension
+dist/
+build/
+out/
+*.zip
+*.crx
+
+# Extension signing keys — never commit
+*.pem
+key.pem
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

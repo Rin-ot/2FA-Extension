@@ -1,0 +1,55 @@
+/* Styles for the injected 2FA overlay */
+
+.mfa-autofill-overlay {
+  position: absolute;
+  z-index: 2147483647; /* Max z-index */
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-width: 200px;
+  max-width: 300px;
+  overflow: hidden;
+  animation: mfaFadeIn 0.2s ease-out;
+}
+
+@keyframes mfaFadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mfa-autofill-header {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+  border-bottom: 1px solid #334155;
+  user-select: none;
+}
+
+.mfa-autofill-item {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  display: flex;
+  align-items: center;
+}
+
+.mfa-autofill-item::before {
+  content: '👤';
+  margin-right: 8px;
+  font-size: 12px;
+}
+
+.mfa-autofill-item:hover {
+  background-color: #334155;
+}
+
+.mfa-autofill-item:last-child {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
