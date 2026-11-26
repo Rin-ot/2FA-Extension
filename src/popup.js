@@ -24,6 +24,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   let accounts = data.accounts || [];
   renderAccounts();
 
+  // Enable autofill on the current tab (activeTab: the toolbar click that
+  // opened this popup is the user gesture that grants temporary access).
+  const enableBtn = document.getElementById('enableBtn');
+  const enableStatus = document.getElementById('enableStatus');
+  enableBtn.addEventListener('click', async () => {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab || !tab.id) throw new Error('No active tab.');
+      await chrome.scripting.insertCSS({ target: { tabId: tab.id }, files: ['src/content.css'] });
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['src/jsQR.js', 'src/content.js'] });
+      enableStatus.textContent = 'Autofill enabled on this tab. Click a 2FA code field on the page.';
+    } catch (e) {
+      enableStatus.textContent = 'Could not enable autofill on this page (' + e.message + ')';
+    }
+  });
+
   unlockBtn.addEventListener('click', async () => {
     try {
       unlockBtn.textContent = 'Verifying...';

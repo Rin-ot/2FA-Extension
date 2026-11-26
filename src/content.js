@@ -1,4 +1,7 @@
-// Content Script for 2FA Autofill
+// Content Script for 2FA Autofill (injected on demand via activeTab)
+// Guard: injecting twice must not register listeners twice.
+if (!window.__mfaAutofillLoaded) {
+window.__mfaAutofillLoaded = true;
 
 let currentTargetInput = null;
 let currentDomain = window.location.hostname.replace(/^www\./, '');
@@ -123,6 +126,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     alert('2FA Autofill Error: ' + message.error);
     hideOverlay();
   } else if (message.action === 'scan_qr') {
+    if (!lastRightClickedImg && message.srcUrl) {
+      lastRightClickedImg = Array.from(document.images).find(
+        (img) => img.src === message.srcUrl || img.currentSrc === message.srcUrl
+      ) || null;
+    }
     scanQrCode();
   }
 });
@@ -226,3 +234,17 @@ function handleScannedUrl(url) {
   }
 }
 
+
+// If a 2FA field is already focused when this script is injected
+// (e.g. via the popup's "Enable autofill" button), show the picker now.
+if (document.activeElement && document.activeElement.tagName === 'INPUT' && isMfaInput(document.activeElement)) {
+  const target = document.activeElement;
+  chrome.runtime.sendMessage({ action: 'get_accounts', domain: currentDomain }, (response) => {
+    if (response && response.accounts && response.accounts.length > 0) {
+      currentTargetInput = target;
+      createOverlay(response.accounts, target);
+    }
+  });
+}
+
+}

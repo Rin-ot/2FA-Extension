@@ -10,8 +10,28 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
-chrome.contextMenus.onClicked.addListener((info, tab) => {
+// Inject the autofill content script into a tab on demand.
+// Requires (and is limited by) the activeTab grant from a user gesture
+// (context-menu click or the popup's "Enable autofill" button flow).
+async function injectAutofill(tabId) {
+  await chrome.scripting.insertCSS({
+    target: { tabId },
+    files: ["src/content.css"]
+  });
+  await chrome.scripting.executeScript({
+    target: { tabId },
+    files: ["src/jsQR.js", "src/content.js"]
+  });
+}
+
+chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId === "scan_qr") {
+    try {
+      await injectAutofill(tab.id);
+    } catch (e) {
+      console.error("2FA Autofill: injection failed", e);
+      return;
+    }
     chrome.tabs.sendMessage(tab.id, {
       action: "scan_qr",
       srcUrl: info.srcUrl
