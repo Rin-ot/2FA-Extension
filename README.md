@@ -2,6 +2,8 @@
 
 Chrome用2FAコード生成・自動入力拡張機能（Manifest V3）。TOTPコードをローカルで生成し、Windows Hello（WebAuthn / パスキー）認証を通した場合のみ自動入力します。
 
+※2026/12/02追記: この拡張機能が [Chrome Webstore](https://chromewebstore.google.com/detail/2fa-autofill-with-windows/lgghjahkbjkaeijgocheejnobphfebie) で公開されました！
+
 ## Features
 
 - TOTPコードの生成・一覧表示（ポップアップ）
